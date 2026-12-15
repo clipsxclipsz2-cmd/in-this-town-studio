@@ -1,0 +1,16 @@
+{
+  "name": "greenhat",
+  "role": "GREEN HAT KID: the series narrator (lime alien beanie, lime tee, black pants)",
+  "height": 1.0,
+  "body_colors": {
+    "head": "#F2C06A",
+    "torso": "#F2C06A",
+    "left_arm": "#F2C06A",
+    "right_arm": "#F2C06A",
+    "left_leg": "#F2C06A",
+    "right_leg": "#F2C06A"
+  },
+  "face": "assets/generated/faces_classic/happy.png",
+  "accessories": [],
+  "built_by": "tools/make_green_hat_kid.py"
+}

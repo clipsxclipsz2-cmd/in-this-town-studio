@@ -1,0 +1,32 @@
+{
+  "use": "castle, inside the castle walls, courtyard, king, queen, knight, prince, princess, guards, medieval, kingdom, cobblestone square, blacksmith, tavern, royal announcement",
+  "look": "day",
+  "surface": "concrete",
+  "ambience": ["amb_park", 32],
+  "stage": [-16, -12, 16, 12],
+  "lanes": [[-44, -32, 44, -32], [-44, 18, 44, 18]],
+  "spots": [[-24, -16, 40], [25, -15, -50], [-27, 8, 120], [28, 9, -120]],
+  "plots": [
+    {"x": -52, "y": 58, "yaw": -90, "note": "left wall, near the gate (free)"},
+    {"x": 52, "y": 58, "yaw": 90, "note": "right wall, near the gate (free)"},
+    {"x": -36, "y": -74, "yaw": 0, "note": "back-left corner beside the keep (free)"},
+    {"x": 36, "y": -74, "yaw": 0, "note": "back-right corner beside the keep (free)"},
+    {"x": 0, "y": 40, "yaw": 180, "note": "behind the camera, mid courtyard (seen in reverse shots)"}
+  ],
+  "buildings": [
+    {"kind": "well", "x": 0, "y": -22, "yaw": 0, "occ": true},
+    {"kind": "blacksmith", "x": -51, "y": -32, "yaw": -90},
+    {"kind": "stable", "x": -53, "y": -8, "yaw": -90},
+    {"kind": "house", "x": -52, "y": 14, "yaw": -90, "seed": 3},
+    {"kind": "cottage", "x": -52, "y": 34, "yaw": -90, "seed": 5},
+    {"kind": "tavern", "x": 51, "y": -30, "yaw": 90},
+    {"kind": "bakery", "x": 52, "y": -8, "yaw": 90},
+    {"kind": "shop", "x": 52, "y": 12, "yaw": 90, "seed": 9},
+    {"kind": "house", "x": 52, "y": 34, "yaw": 90, "seed": 11},
+    {"kind": "stall", "x": -25, "y": -14, "face": [0, 0], "occ": true, "seed": 1},
+    {"kind": "stall", "x": 25, "y": -14, "face": [0, 0], "occ": true, "seed": 2},
+    {"kind": "stall", "x": -29, "y": 9, "face": [0, 0], "occ": true, "seed": 4},
+    {"kind": "stall", "x": 29, "y": 9, "face": [0, 0], "occ": true, "seed": 6},
+    {"kind": "haystack", "x": -44, "y": 2, "occ": true}
+  ]
+}

@@ -1,0 +1,9 @@
+{
+  "use": "the town at night in winter: snowy street, Christmas, holidays, outside houses at night, neighbours, cozy village, giant or creature in town, storm or night climax, walking home",
+  "look": "winter_night",
+  "surface": "grass",
+  "ambience": ["amb_night", 30],
+  "stage": [-6.5, -20, 6.5, 20],
+  "lanes": [[-9.2, -120, -9.2, 60], [9.2, -120, 9.2, 60]],
+  "spots": [[-9.5, -8, 70], [9.4, 6, -110], [-9.3, 14, 100]]
+}

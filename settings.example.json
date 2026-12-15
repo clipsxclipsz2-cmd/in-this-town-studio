@@ -1,0 +1,25 @@
+{
+  "voice": {
+    "provider": "edge",
+    "speed": 1.1,
+    "edge_voice": "en-US-AndrewNeural",
+    "kokoro_voice": "am_puck",
+    "elevenlabs_voice": "TX3LPaxmHKxFdv7VOQHJ"
+  },
+  "elevenlabs_settings": {
+    "stability": 0.4,
+    "similarity": 0.75,
+    "style": 0.35,
+    "speed": 1.02
+  },
+  "blender": "",
+  "render_jobs": 3,
+  "captions": "bold",
+  "team": {
+    "render_slots": 3,
+    "render_at_once": 1,
+    "renderer": "blender",
+    "render_profile": "final",
+    "watch_seconds": 60
+  }
+}

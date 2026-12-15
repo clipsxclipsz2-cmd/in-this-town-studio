@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html><head><meta charset="utf-8"><style>html,body{margin:0;background:#000;overflow:hidden}canvas{display:block}</style>
+<script type="importmap">{"imports":{"three":"/node_modules/three/build/three.module.js","three/addons/":"/node_modules/three/examples/jsm/"}}</script>
+</head><body>
+<script type="module">
+import * as THREE from 'three';
+import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js';
+import { EffectComposer } from 'three/addons/postprocessing/EffectComposer.js';
+import { RenderPass } from 'three/addons/postprocessing/RenderPass.js';
+import { UnrealBloomPass } from 'three/addons/postprocessing/UnrealBloomPass.js';
+import { OutputPass } from 'three/addons/postprocessing/OutputPass.js';
+
+const seg = new URLSearchParams(location.search).get('seg');
+const W = 1080, H = 1920;
+const renderer = new THREE.WebGLRenderer({ antialias: true, preserveDrawingBuffer: true });
+renderer.setPixelRatio(1);
+renderer.setSize(W, H);
+renderer.toneMapping = THREE.ACESFilmicToneMapping;
+renderer.toneMappingExposure = 0.8;
+renderer.shadowMap.enabled = true;
+renderer.shadowMap.type = THREE.PCFSoftShadowMap;
+document.body.appendChild(renderer.domElement);
+
+const scene = new THREE.Scene();
+scene.background = new THREE.Color(0x1b2a6b);           // night sky, like the reference frames
+scene.fog = new THREE.Fog(0x2a3a86, 30, 140);
+scene.add(new THREE.HemisphereLight(0x8fa6ff, 0x2a2f55, 1.1));
+const moon = new THREE.DirectionalLight(0xbfd0ff, 2.2);
+moon.position.set(-20, 40, 25);
+moon.castShadow = true;
+moon.shadow.mapSize.set(2048, 2048);
+Object.assign(moon.shadow.camera, { left: -30, right: 30, top: 30, bottom: -30, near: 1, far: 120 });
+moon.shadow.bias = -0.0005;
+scene.add(moon);
+const warm = new THREE.PointLight(0xffc27a, 60, 40, 1.6);  // string-light glow over the street
+warm.position.set(0, 9, -6);
+scene.add(warm);
+
+// falling snow
+const N = 2500, snowPos = new Float32Array(N * 3), seed = [];
+for (let i = 0; i < N; i++) { seed.push([Math.random() * 60 - 30, Math.random() * 30, Math.random() * 60 - 40, 0.6 + Math.random()]); }
+const snowGeo = new THREE.BufferGeometry();
+snowGeo.setAttribute('position', new THREE.BufferAttribute(snowPos, 3));
+const snow = new THREE.Points(snowGeo, new THREE.PointsMaterial({ color: 0xffffff, size: 0.05, sizeAttenuation: true, fog: true, transparent: true, opacity: 0.8 }));
+scene.add(snow);
+
+const camera = new THREE.PerspectiveCamera(40, W / H, 0.05, 500);
+const composer = new EffectComposer(renderer);
+composer.addPass(new RenderPass(scene, camera));
+composer.addPass(new UnrealBloomPass(new THREE.Vector2(W, H), 0.35, 0.35, 0.95));
+composer.addPass(new OutputPass());
+
+const [gltf, track] = await Promise.all([
+  new GLTFLoader().loadAsync(`/seg${seg}/scene.glb`),
+  fetch(`/seg${seg}/cam.json`).then(r => r.json()),
+]);
+const root = gltf.scene;
+root.traverse(o => {
+  if (o.isMesh) {
+    o.castShadow = true; o.receiveShadow = true;
+    const m = o.material;
+    if (m && /^rbx_/.test(m.name)) m.emissiveIntensity = 0.35;
+    else if (m && m.emissive && m.color.getHex() === 0 && m.emissive.getHex() !== 0) m.emissiveIntensity *= 1.5;
+  }
+});
+scene.add(root);
+const byName = new Map();
+const S = (n) => THREE.PropertyBinding.sanitizeNodeName(n);
+root.traverse(o => { if (o.name) byName.set(o.name, o); });
+const snowfall = byName.get('snowfall'); if (snowfall) snowfall.visible = false;
+const toggled = new Set(track.frames.flatMap(f => f.hide));
+// faces: skin colour with the face decal on top, one texture per expression, swapped per frame
+const loadImg = (src) => new Promise((ok, no) => { const im = new Image(); im.onload = () => ok(im); im.onerror = no; im.src = src; });
+const HEADS = {};
+for (const [actor, h] of Object.entries(track.heads || {})) {
+  const mats = []; root.traverse(o => { if (o.isMesh && o.material.name === h.mat) mats.push(o.material); });
+  const skin = new THREE.Color().setRGB(h.skin[0], h.skin[1], h.skin[2], THREE.LinearSRGBColorSpace).getStyle();
+  const names = new Set(track.frames.map(f => f.faces?.[actor]).filter(Boolean));
+  const tex = {};
+  for (const key of [null, ...names]) {
+    const file = key ? `${key}.png` : h.own;
+    const c = document.createElement('canvas'); c.width = c.height = 512;
+    const x = c.getContext('2d'); x.fillStyle = skin; x.fillRect(0, 0, 512, 512);
+    if (file) { try { x.drawImage(await loadImg(`/seg${seg}/faces/${file}`), 0, 0, 512, 512); } catch (e) {} }
+    const t = new THREE.CanvasTexture(c); t.colorSpace = THREE.SRGBColorSpace; t.flipY = false; t.anisotropy = 8;
+    tex[key || ''] = t;
+  }
+  for (const m of mats) { m.color.set(0xffffff); m.map = tex['']; m.needsUpdate = true; }
+  HEADS[actor] = { mats, tex };
+}
+const mixer = new THREE.AnimationMixer(root);
+for (const clip of gltf.animations) mixer.clipAction(clip).play();
+
+const zUpToYUp = (p) => new THREE.Vector3(p[0], p[2], -p[1]);
+function fovOf(f) {
+  const aspect = W / H;
+  if (f.fit === 'VERTICAL') return 2 * Math.atan(f.sh / 2 / f.lens);
+  if (f.fit === 'HORIZONTAL') return 2 * Math.atan(Math.tan(Math.atan(f.sw / 2 / f.lens)) / aspect);
+  // AUTO: the sensor width spans the larger side (the height, in a vertical video)
+  return aspect < 1 ? 2 * Math.atan(f.sw / 2 / f.lens) : 2 * Math.atan(Math.tan(Math.atan(f.sw / 2 / f.lens)) / aspect);
+}
+
+const C_YUP = new THREE.Quaternion().setFromAxisAngle(new THREE.Vector3(1, 0, 0), -Math.PI / 2);
+window.FRAMES = track.frames.length;
+window.renderFrame = (i) => {
+  const f = track.frames[i];
+  mixer.setTime(i / track.fps);
+  for (const n of toggled) { const o = byName.get(S(n)); if (o) o.visible = !f.hide.includes(n); }
+  for (const [actor, h] of Object.entries(HEADS)) {
+    const t = h.tex[f.faces?.[actor] || ''] || h.tex[''];
+    for (const m of h.mats) m.map = t;
+  }
+  camera.position.copy(zUpToYUp(f.p));
+  camera.quaternion.copy(C_YUP).multiply(new THREE.Quaternion(f.q[1], f.q[2], f.q[3], f.q[0]));
+  camera.fov = THREE.MathUtils.radToDeg(fovOf(f));
+  camera.updateProjectionMatrix();
+  const t = i / track.fps;
+  for (let k = 0; k < N; k++) {
+    const s = seed[k];
+    snowPos[k * 3] = s[0] + Math.sin(t * s[3] + k) * 0.4;
+    snowPos[k * 3 + 1] = ((s[1] - t * 1.5 * s[3]) % 30 + 30) % 30;
+    snowPos[k * 3 + 2] = s[2];
+  }
+  snowGeo.attributes.position.needsUpdate = true;
+  composer.render();
+  return true;
+};
+window.READY = true;
+</script></body></html>

@@ -1,0 +1,2081 @@
+{
+ "cast": {
+  "me": "greenhat",
+  "mayor": "mayor",
+  "mom": "mom",
+  "dad": "dad",
+  "jax": "jax",
+  "mia": "mia",
+  "ben": "ben",
+  "lily": "lily"
+ },
+ "beats": [
+  {
+   "text": "In this town, every time you laugh, you poof into a firefly.",
+   "set": "sunny_village",
+   "place": {
+    "ben": [
+     -7,
+     1,
+     -90
+    ],
+    "mia": [
+     4,
+     -1.5,
+     30
+    ]
+   },
+   "do": [
+    {
+     "who": "ben",
+     "do": "face",
+     "face": "joy",
+     "at": 0
+    },
+    {
+     "who": "ben",
+     "do": "run",
+     "to": [
+      -1.5,
+      1
+     ],
+     "at": 0,
+     "stop": false
+    },
+    {
+     "who": "ben",
+     "do": "turkey",
+     "id": "f0",
+     "at": 0.75
+    },
+    {
+     "who": "mia",
+     "do": "face",
+     "face": "joy",
+     "at": "w5"
+    },
+    {
+     "who": "mia",
+     "do": "turkey",
+     "id": "f1",
+     "at": "w10"
+    }
+   ],
+   "turkeys": [
+    {
+     "id": "f0",
+     "at": "ben",
+     "style": "firefly",
+     "scale": 0.8,
+     "z": 1.5,
+     "hover": 0.3,
+     "show": 0.75,
+     "z_keys": [
+      [
+       0.75,
+       1.5
+      ],
+      [
+       1.6,
+       6.0
+      ]
+     ],
+     "walk": [
+      [
+       0.8,
+       -3,
+       -3
+      ]
+     ]
+    },
+    {
+     "id": "f1",
+     "at": "mia",
+     "style": "firefly",
+     "scale": 0.8,
+     "z": 1.5,
+     "hover": 0.3,
+     "show": "w10",
+     "z_keys": [
+      [
+       "w10",
+       1.5
+      ],
+      [
+       "w10+0.8",
+       5.5
+      ]
+     ]
+    }
+   ],
+   "life": [
+    2,
+    1
+   ]
+  },
+  {
+   "text": "The mayor laughed at his own joke...",
+   "set": "sunny_village",
+   "place": {
+    "mayor": [
+     0,
+     0,
+     0
+    ],
+    "jax": [
+     -4,
+     2,
+     40
+    ]
+   },
+   "do": [
+    {
+     "who": "mayor",
+     "do": "pose",
+     "pose": "point",
+     "face": "grin",
+     "at": 0
+    },
+    {
+     "who": "mayor",
+     "do": "face",
+     "face": "joy",
+     "at": "w2"
+    },
+    {
+     "who": "jax",
+     "do": "face",
+     "face": "sus",
+     "at": "w4"
+    }
+   ],
+   "life": [
+    2,
+    1
+   ],
+   "shots": [
+    {
+     "at": 0,
+     "on": "mayor",
+     "size": "medium",
+     "height": "chest",
+     "az": 10
+    },
+    {
+     "at": "w2",
+     "on": "mayor",
+     "size": "close",
+     "height": "chest",
+     "az": -10
+    }
+   ]
+  },
+  {
+   "text": "poof.",
+   "set": "sunny_village",
+   "place": {
+    "mayor": [
+     0,
+     0,
+     0
+    ],
+    "jax": [
+     -4,
+     2,
+     40
+    ]
+   },
+   "do": [
+    {
+     "who": "mayor",
+     "do": "turkey",
+     "id": "fm",
+     "at": "w0"
+    },
+    {
+     "who": "jax",
+     "do": "shock",
+     "at": "w0+0.2"
+    }
+   ],
+   "turkeys": [
+    {
+     "id": "fm",
+     "at": "mayor",
+     "style": "firefly",
+     "scale": 0.8,
+     "z": 2.0,
+     "hover": 0.3,
+     "show": "w0",
+     "z_keys": [
+      [
+       "w0",
+       2.0
+      ],
+      [
+       "w0+0.6",
+       4.5
+      ]
+     ]
+    }
+   ],
+   "life": [
+    1,
+    1
+   ],
+   "sfx": [
+    [
+     "sparkle",
+     "w0",
+     0.5
+    ]
+   ]
+  },
+  {
+   "text": "Gone for an hour.",
+   "set": "sunny_village",
+   "place": {
+    "jax": [
+     -3,
+     1.5,
+     30
+    ]
+   },
+   "do": [
+    {
+     "who": "jax",
+     "do": "look",
+     "turn": 25,
+     "at": 0
+    },
+    {
+     "who": "jax",
+     "do": "face",
+     "face": "worried",
+     "at": "w1"
+    }
+   ],
+   "turkeys": [
+    {
+     "id": "fm2",
+     "at": [
+      1.5,
+      -1,
+      0
+     ],
+     "style": "firefly",
+     "scale": 0.8,
+     "z": 4.5,
+     "hover": 0.3
+    }
+   ],
+   "life": [
+    2,
+    1
+   ]
+  },
+  {
+   "text": "My mom laughs at cat videos.",
+   "set": "dining_room",
+   "place": {
+    "mom": [
+     0,
+     0,
+     0
+    ]
+   },
+   "do": [
+    {
+     "who": "mom",
+     "do": "sit",
+     "on": "chair3",
+     "at": 0
+    },
+    {
+     "who": "mom",
+     "do": "hold",
+     "item": "phone",
+     "at": 0
+    },
+    {
+     "who": "mom",
+     "do": "face",
+     "face": "joy",
+     "at": "w2"
+    }
+   ],
+   "life": [
+    0,
+    0
+   ],
+   "shots": [
+    {
+     "at": 0,
+     "on": "mom",
+     "size": "medium",
+     "height": "chest",
+     "az": 0
+    }
+   ]
+  },
+  {
+   "text": "My dad laughs in his sleep.",
+   "set": "bedroom",
+   "place": {
+    "dad": [
+     0,
+     0,
+     0
+    ]
+   },
+   "do": [
+    {
+     "who": "dad",
+     "do": "sleep",
+     "on": "bed",
+     "at": 0
+    },
+    {
+     "who": "dad",
+     "do": "face",
+     "face": "joy",
+     "at": "w2"
+    },
+    {
+     "who": "dad",
+     "do": "turkey",
+     "id": "fd",
+     "at": "w5+0.15"
+    }
+   ],
+   "turkeys": [
+    {
+     "id": "fd",
+     "at": "dad",
+     "style": "firefly",
+     "scale": 0.8,
+     "z": 2.5,
+     "hover": 0.3,
+     "show": "w5+0.15",
+     "z_keys": [
+      [
+       "w5+0.15",
+       2.5
+      ],
+      [
+       "w5+0.8",
+       5.0
+      ]
+     ]
+    }
+   ],
+   "life": [
+    0,
+    0
+   ]
+  },
+  {
+   "text": "On a good night, our whole street glows like a jar of stars.",
+   "set": "snow_village",
+   "place": {
+    "me": [
+     0,
+     4,
+     0
+    ]
+   },
+   "do": [
+    {
+     "who": "me",
+     "do": "look",
+     "turn": -10,
+     "at": 0
+    },
+    {
+     "who": "me",
+     "do": "face",
+     "face": "happy",
+     "at": "w6"
+    }
+   ],
+   "turkeys": [
+    {
+     "id": "g0",
+     "at": [
+      -5,
+      -4,
+      0
+     ],
+     "style": "firefly",
+     "scale": 0.7,
+     "z": 5.5,
+     "hover": 0.4
+    },
+    {
+     "id": "g1",
+     "at": [
+      -2,
+      -8,
+      0
+     ],
+     "style": "firefly",
+     "scale": 0.7,
+     "z": 7,
+     "hover": 0.4
+    },
+    {
+     "id": "g2",
+     "at": [
+      2,
+      -6,
+      0
+     ],
+     "style": "firefly",
+     "scale": 0.7,
+     "z": 6,
+     "hover": 0.4
+    },
+    {
+     "id": "g3",
+     "at": [
+      5,
+      -3,
+      0
+     ],
+     "style": "firefly",
+     "scale": 0.7,
+     "z": 4.5,
+     "hover": 0.4
+    },
+    {
+     "id": "g4",
+     "at": [
+      -4,
+      2,
+      0
+     ],
+     "style": "firefly",
+     "scale": 0.7,
+     "z": 4,
+     "hover": 0.4
+    },
+    {
+     "id": "g5",
+     "at": [
+      3,
+      3,
+      0
+     ],
+     "style": "firefly",
+     "scale": 0.7,
+     "z": 6.5,
+     "hover": 0.4
+    },
+    {
+     "id": "g6",
+     "at": [
+      0,
+      -14,
+      0
+     ],
+     "style": "firefly",
+     "scale": 0.7,
+     "z": 8,
+     "hover": 0.4
+    },
+    {
+     "id": "g7",
+     "at": [
+      -6,
+      -18,
+      0
+     ],
+     "style": "firefly",
+     "scale": 0.7,
+     "z": 6,
+     "hover": 0.4
+    },
+    {
+     "id": "g8",
+     "at": [
+      6,
+      -16,
+      0
+     ],
+     "style": "firefly",
+     "scale": 0.7,
+     "z": 7,
+     "hover": 0.4
+    },
+    {
+     "id": "g9",
+     "at": [
+      1,
+      6,
+      0
+     ],
+     "style": "firefly",
+     "scale": 0.7,
+     "z": 5,
+     "hover": 0.4
+    },
+    {
+     "id": "g10",
+     "at": [
+      -2,
+      -1,
+      0
+     ],
+     "style": "firefly",
+     "scale": 0.7,
+     "z": 9,
+     "hover": 0.4
+    },
+    {
+     "id": "g11",
+     "at": [
+      4,
+      -10,
+      0
+     ],
+     "style": "firefly",
+     "scale": 0.7,
+     "z": 8.5,
+     "hover": 0.4
+    }
+   ],
+   "life": [
+    0,
+    0
+   ],
+   "shots": [
+    {
+     "at": 0,
+     "on": "me",
+     "size": "wide",
+     "height": "high",
+     "az": 0
+    },
+    {
+     "at": "w6",
+     "on": "me",
+     "size": "medium",
+     "height": "ground",
+     "az": 10
+    }
+   ]
+  },
+  {
+   "text": "But me?",
+   "set": "sunny_village",
+   "place": {
+    "me": [
+     0,
+     0,
+     0
+    ]
+   },
+   "do": [
+    {
+     "who": "me",
+     "do": "face",
+     "face": "neutral",
+     "at": 0
+    }
+   ],
+   "life": [
+    2,
+    1
+   ],
+   "shots": [
+    {
+     "at": 0,
+     "on": "me",
+     "size": "close",
+     "height": "chest",
+     "az": 0
+    }
+   ]
+  },
+  {
+   "text": "I never laughed.",
+   "set": "sunny_village",
+   "place": {
+    "me": [
+     0,
+     0,
+     0
+    ],
+    "mia": [
+     -3.5,
+     -2,
+     -30
+    ],
+    "jax": [
+     3.5,
+     -2.5,
+     30
+    ]
+   },
+   "do": [
+    {
+     "who": "mia",
+     "do": "face",
+     "face": "joy",
+     "at": 0
+    },
+    {
+     "who": "jax",
+     "do": "face",
+     "face": "joy",
+     "at": 0
+    },
+    {
+     "who": "me",
+     "do": "face",
+     "face": "blank",
+     "at": "w1"
+    }
+   ],
+   "life": [
+    1,
+    1
+   ],
+   "shots": [
+    {
+     "at": 0,
+     "on": [
+      "me",
+      "mia",
+      "jax"
+     ],
+     "size": "medium",
+     "height": "chest",
+     "az": 0
+    }
+   ]
+  },
+  {
+   "text": "Not once.",
+   "set": "sunny_village",
+   "place": {
+    "me": [
+     0,
+     0,
+     0
+    ]
+   },
+   "do": [
+    {
+     "who": "me",
+     "do": "look",
+     "turn": -20,
+     "at": 0
+    },
+    {
+     "who": "me",
+     "do": "look",
+     "turn": 20,
+     "at": "w1"
+    }
+   ],
+   "life": [
+    2,
+    0
+   ]
+  },
+  {
+   "text": "Not at Dad's jokes.",
+   "set": "sunny_village",
+   "place": {
+    "me": [
+     2,
+     0,
+     40
+    ],
+    "dad": [
+     -2.5,
+     0,
+     -40
+    ]
+   },
+   "do": [
+    {
+     "who": "dad",
+     "do": "point",
+     "xy": [
+      2,
+      0
+     ],
+     "at": 0
+    },
+    {
+     "who": "dad",
+     "do": "face",
+     "face": "joy",
+     "at": "w1"
+    },
+    {
+     "who": "me",
+     "do": "face",
+     "face": "blank",
+     "at": "w3"
+    }
+   ],
+   "life": [
+    1,
+    1
+   ]
+  },
+  {
+   "text": "Not even when Jax slipped on the ice and fell flat on his face.",
+   "set": "snow_village",
+   "place": {
+    "jax": [
+     0,
+     -12,
+     0
+    ],
+    "me": [
+     5,
+     -1,
+     40
+    ]
+   },
+   "do": [
+    {
+     "who": "jax",
+     "do": "face",
+     "face": "joy",
+     "at": 0
+    },
+    {
+     "who": "jax",
+     "do": "run",
+     "to": [
+      0,
+      -2.5
+     ],
+     "at": "w2"
+    },
+    {
+     "who": "jax",
+     "do": "face",
+     "face": "shock",
+     "at": "w4"
+    },
+    {
+     "who": "jax",
+     "do": "fall",
+     "at": "w9"
+    },
+    {
+     "who": "me",
+     "do": "face",
+     "face": "blank",
+     "at": "w10"
+    }
+   ],
+   "life": [
+    0,
+    0
+   ],
+   "shots": [
+    {
+     "at": 0,
+     "on": "jax",
+     "size": "wide",
+     "height": "ground",
+     "az": 0,
+     "follow": true
+    },
+    {
+     "at": "w10",
+     "on": "me",
+     "size": "medium",
+     "height": "chest",
+     "az": -15
+    }
+   ]
+  },
+  {
+   "text": "The kids called me Grumpy Hat.",
+   "set": "sunny_village",
+   "place": {
+    "mia": [
+     -3,
+     -1,
+     -30
+    ],
+    "jax": [
+     -1,
+     -4,
+     -15
+    ],
+    "ben": [
+     -7.5,
+     -1.5,
+     -45
+    ],
+    "me": [
+     4,
+     1,
+     35
+    ]
+   },
+   "do": [
+    {
+     "who": "mia",
+     "do": "point",
+     "xy": [
+      4,
+      1
+     ],
+     "at": "w1"
+    },
+    {
+     "who": "jax",
+     "do": "face",
+     "face": "smug",
+     "at": "w2"
+    },
+    {
+     "who": "me",
+     "do": "face",
+     "face": "sad",
+     "at": "w3"
+    }
+   ],
+   "life": [
+    1,
+    0
+   ],
+   "shots": [
+    {
+     "at": 0,
+     "on": [
+      "mia",
+      "jax",
+      "ben"
+     ],
+     "size": "medium",
+     "height": "chest",
+     "az": 0
+    },
+    {
+     "at": "w3",
+     "on": "me",
+     "size": "medium",
+     "height": "chest",
+     "az": -10
+    }
+   ]
+  },
+  {
+   "text": "They laughed at me...",
+   "set": "sunny_village",
+   "place": {
+    "mia": [
+     -3,
+     -1,
+     -30
+    ],
+    "jax": [
+     -1,
+     -4,
+     -15
+    ],
+    "ben": [
+     -7.5,
+     -1.5,
+     -45
+    ],
+    "me": [
+     4,
+     1,
+     35
+    ]
+   },
+   "do": [
+    {
+     "who": "mia",
+     "do": "face",
+     "face": "joy",
+     "at": 0
+    },
+    {
+     "who": "jax",
+     "do": "face",
+     "face": "joy",
+     "at": 0
+    },
+    {
+     "who": "ben",
+     "do": "face",
+     "face": "joy",
+     "at": "w1"
+    },
+    {
+     "who": "me",
+     "do": "face",
+     "face": "sad",
+     "at": 0
+    }
+   ],
+   "life": [
+    0,
+    0
+   ],
+   "shots": [
+    {
+     "at": 0,
+     "on": [
+      "mia",
+      "jax",
+      "ben"
+     ],
+     "size": "medium",
+     "height": "chest",
+     "az": 0
+    }
+   ]
+  },
+  {
+   "text": "and floated away glowing.",
+   "set": "sunny_village",
+   "place": {
+    "mia": [
+     -3,
+     -1,
+     -30
+    ],
+    "jax": [
+     -1,
+     -4,
+     -15
+    ],
+    "ben": [
+     -7.5,
+     -1.5,
+     -45
+    ],
+    "me": [
+     4,
+     1,
+     35
+    ]
+   },
+   "do": [
+    {
+     "who": "mia",
+     "do": "turkey",
+     "id": "k1",
+     "at": 0
+    },
+    {
+     "who": "jax",
+     "do": "turkey",
+     "id": "k2",
+     "at": 0.15
+    },
+    {
+     "who": "ben",
+     "do": "turkey",
+     "id": "k3",
+     "at": 0.3
+    },
+    {
+     "who": "me",
+     "do": "face",
+     "face": "cry",
+     "at": "w2"
+    }
+   ],
+   "turkeys": [
+    {
+     "id": "k1",
+     "at": "mia",
+     "style": "firefly",
+     "scale": 0.8,
+     "z": 2,
+     "hover": 0.3,
+     "show": 0,
+     "z_keys": [
+      [
+       0,
+       2
+      ],
+      [
+       1.6,
+       9
+      ]
+     ],
+     "walk": [
+      [
+       0.2,
+       -9,
+       -14
+      ]
+     ]
+    },
+    {
+     "id": "k2",
+     "at": "jax",
+     "style": "firefly",
+     "scale": 0.8,
+     "z": 2,
+     "hover": 0.3,
+     "show": 0.15,
+     "z_keys": [
+      [
+       0.15,
+       2
+      ],
+      [
+       1.6,
+       9
+      ]
+     ],
+     "walk": [
+      [
+       0.3,
+       -2,
+       -18
+      ]
+     ]
+    },
+    {
+     "id": "k3",
+     "at": "ben",
+     "style": "firefly",
+     "scale": 0.8,
+     "z": 2,
+     "hover": 0.3,
+     "show": 0.3,
+     "z_keys": [
+      [
+       0.3,
+       2
+      ],
+      [
+       1.6,
+       10
+      ]
+     ],
+     "walk": [
+      [
+       0.4,
+       -12,
+       -10
+      ]
+     ]
+    }
+   ],
+   "life": [
+    0,
+    0
+   ],
+   "shots": [
+    {
+     "at": 0,
+     "on": [
+      "mia",
+      "jax",
+      "ben"
+     ],
+     "size": "wide",
+     "height": "ground",
+     "az": 0
+    },
+    {
+     "at": "w2",
+     "on": "me",
+     "size": "close",
+     "height": "chest",
+     "az": -10
+    }
+   ]
+  },
+  {
+   "text": "And I walked home alone in the snow.",
+   "set": "snow_village",
+   "place": {
+    "me": [
+     0,
+     -10,
+     0
+    ]
+   },
+   "do": [
+    {
+     "who": "me",
+     "do": "face",
+     "face": "sad",
+     "at": 0
+    },
+    {
+     "who": "me",
+     "do": "walk",
+     "to": [
+      0,
+      2
+     ],
+     "at": 0
+    }
+   ],
+   "life": [
+    0,
+    0
+   ]
+  },
+  {
+   "text": "Then, on Christmas Eve, a blizzard hit.",
+   "set": "snow_village",
+   "place": {
+    "mom": [
+     -2.5,
+     0,
+     20
+    ],
+    "dad": [
+     2.5,
+     0,
+     -20
+    ],
+    "me": [
+     0,
+     -3,
+     0
+    ]
+   },
+   "do": [
+    {
+     "who": "mom",
+     "do": "shock",
+     "at": "w4"
+    },
+    {
+     "who": "dad",
+     "do": "face",
+     "face": "worried",
+     "at": "w5"
+    },
+    {
+     "who": "me",
+     "do": "look",
+     "turn": 15,
+     "at": "w6"
+    }
+   ],
+   "life": [
+    0,
+    0
+   ]
+  },
+  {
+   "text": "Little Lily got lost, and everyone was too scared to laugh.",
+   "set": "snow_village",
+   "place": {
+    "lily": [
+     0,
+     -12,
+     0
+    ],
+    "mom": [
+     -3,
+     2,
+     15
+    ],
+    "mayor": [
+     3,
+     2,
+     -15
+    ],
+    "me": [
+     0,
+     4,
+     0
+    ]
+   },
+   "do": [
+    {
+     "who": "lily",
+     "do": "face",
+     "face": "cry",
+     "at": 0
+    },
+    {
+     "who": "mom",
+     "do": "face",
+     "face": "terror",
+     "at": "w4"
+    },
+    {
+     "who": "mayor",
+     "do": "face",
+     "face": "worried",
+     "at": "w6"
+    },
+    {
+     "who": "me",
+     "do": "face",
+     "face": "worried",
+     "at": "w9"
+    }
+   ],
+   "life": [
+    0,
+    0
+   ],
+   "shots": [
+    {
+     "at": 0,
+     "on": "lily",
+     "size": "medium",
+     "height": "high",
+     "az": 0
+    },
+    {
+     "at": "w4",
+     "on": [
+      "mom",
+      "mayor"
+     ],
+     "size": "medium",
+     "height": "chest",
+     "az": 0
+    }
+   ],
+   "not_shown": {
+    "laugh": "the line says they are too scared to laugh"
+   }
+  },
+  {
+   "text": "So I told the worst joke in the world.",
+   "set": "snow_village",
+   "place": {
+    "mom": [
+     -4,
+     -2,
+     -22
+    ],
+    "dad": [
+     4,
+     -2,
+     22
+    ],
+    "mayor": [
+     -2,
+     -5,
+     -20
+    ],
+    "mia": [
+     2.5,
+     -5.5,
+     20
+    ],
+    "me": [
+     0,
+     0,
+     0
+    ]
+   },
+   "do": [
+    {
+     "who": "me",
+     "do": "face",
+     "face": "talk",
+     "at": "w1"
+    },
+    {
+     "who": "me",
+     "do": "pose",
+     "pose": "point",
+     "at": "w3"
+    },
+    {
+     "who": "me",
+     "do": "face",
+     "face": "grin",
+     "at": "w5"
+    }
+   ],
+   "life": [
+    0,
+    0
+   ],
+   "shots": [
+    {
+     "at": 0,
+     "on": "me",
+     "size": "medium",
+     "height": "chest",
+     "az": 0
+    },
+    {
+     "at": "w5",
+     "on": [
+      "mom",
+      "dad",
+      "mayor",
+      "mia"
+     ],
+     "size": "wide",
+     "height": "high",
+     "az": 0
+    }
+   ]
+  },
+  {
+   "text": "The whole town laughed.",
+   "set": "snow_village",
+   "place": {
+    "mom": [
+     -4,
+     -2,
+     -22
+    ],
+    "dad": [
+     4,
+     -2,
+     22
+    ],
+    "mayor": [
+     -2,
+     -5,
+     -20
+    ],
+    "mia": [
+     2.5,
+     -5.5,
+     20
+    ],
+    "me": [
+     0,
+     0,
+     0
+    ]
+   },
+   "do": [
+    {
+     "who": "mom",
+     "do": "face",
+     "face": "joy",
+     "at": "w2"
+    },
+    {
+     "who": "dad",
+     "do": "face",
+     "face": "joy",
+     "at": "w2"
+    },
+    {
+     "who": "mayor",
+     "do": "face",
+     "face": "joy",
+     "at": "w2"
+    },
+    {
+     "who": "mia",
+     "do": "face",
+     "face": "joy",
+     "at": "w2"
+    },
+    {
+     "who": "mom",
+     "do": "turkey",
+     "id": "cmom",
+     "at": "w3+0.00"
+    },
+    {
+     "who": "dad",
+     "do": "turkey",
+     "id": "cdad",
+     "at": "w3+0.08"
+    },
+    {
+     "who": "mayor",
+     "do": "turkey",
+     "id": "cmayor",
+     "at": "w3+0.16"
+    },
+    {
+     "who": "mia",
+     "do": "turkey",
+     "id": "cmia",
+     "at": "w3+0.24"
+    },
+    {
+     "who": "me",
+     "do": "face",
+     "face": "shock",
+     "at": "w3+0.3"
+    }
+   ],
+   "turkeys": [
+    {
+     "id": "cmom",
+     "at": "mom",
+     "style": "firefly",
+     "scale": 0.8,
+     "z": 2,
+     "hover": 0.3,
+     "show": "w3+0.00",
+     "z_keys": [
+      [
+       "w3+0.00",
+       2
+      ],
+      [
+       "w3+1.2",
+       7
+      ]
+     ]
+    },
+    {
+     "id": "cdad",
+     "at": "dad",
+     "style": "firefly",
+     "scale": 0.8,
+     "z": 2,
+     "hover": 0.3,
+     "show": "w3+0.08",
+     "z_keys": [
+      [
+       "w3+0.08",
+       2
+      ],
+      [
+       "w3+1.2",
+       7
+      ]
+     ]
+    },
+    {
+     "id": "cmayor",
+     "at": "mayor",
+     "style": "firefly",
+     "scale": 0.8,
+     "z": 2,
+     "hover": 0.3,
+     "show": "w3+0.16",
+     "z_keys": [
+      [
+       "w3+0.16",
+       2
+      ],
+      [
+       "w3+1.2",
+       7
+      ]
+     ]
+    },
+    {
+     "id": "cmia",
+     "at": "mia",
+     "style": "firefly",
+     "scale": 0.8,
+     "z": 2,
+     "hover": 0.3,
+     "show": "w3+0.24",
+     "z_keys": [
+      [
+       "w3+0.24",
+       2
+      ],
+      [
+       "w3+1.2",
+       7
+      ]
+     ]
+    }
+   ],
+   "life": [
+    0,
+    0
+   ],
+   "shots": [
+    {
+     "at": 0,
+     "on": [
+      "mom",
+      "dad",
+      "mayor",
+      "mia"
+     ],
+     "size": "wide",
+     "height": "high",
+     "az": 0
+    },
+    {
+     "at": "w3",
+     "on": "me",
+     "size": "medium",
+     "height": "chest",
+     "az": 0
+    }
+   ]
+  },
+  {
+   "text": "A thousand fireflies lit up the street, and Lily followed them home.",
+   "set": "snow_village",
+   "place": {
+    "lily": [
+     0,
+     -14,
+     0
+    ]
+   },
+   "do": [
+    {
+     "who": "lily",
+     "do": "face",
+     "face": "happy",
+     "at": "w3"
+    },
+    {
+     "who": "lily",
+     "do": "walk",
+     "to": [
+      0,
+      1
+     ],
+     "at": "w5"
+    }
+   ],
+   "turkeys": [
+    {
+     "id": "h0",
+     "at": [
+      -5,
+      -6,
+      0
+     ],
+     "style": "firefly",
+     "scale": 0.7,
+     "z": 5.5,
+     "hover": 0.4,
+     "walk": [
+      [
+       "w2",
+       -3.0,
+       6
+      ]
+     ]
+    },
+    {
+     "id": "h1",
+     "at": [
+      -2,
+      -10,
+      0
+     ],
+     "style": "firefly",
+     "scale": 0.7,
+     "z": 7,
+     "hover": 0.4,
+     "walk": [
+      [
+       "w2",
+       -1.2,
+       2
+      ]
+     ]
+    },
+    {
+     "id": "h2",
+     "at": [
+      2,
+      -8,
+      0
+     ],
+     "style": "firefly",
+     "scale": 0.7,
+     "z": 6,
+     "hover": 0.4,
+     "walk": [
+      [
+       "w2",
+       1.2,
+       4
+      ]
+     ]
+    },
+    {
+     "id": "h3",
+     "at": [
+      5,
+      -5,
+      0
+     ],
+     "style": "firefly",
+     "scale": 0.7,
+     "z": 4.5,
+     "hover": 0.4,
+     "walk": [
+      [
+       "w2",
+       3.0,
+       7
+      ]
+     ]
+    },
+    {
+     "id": "h4",
+     "at": [
+      -4,
+      0,
+      0
+     ],
+     "style": "firefly",
+     "scale": 0.7,
+     "z": 4,
+     "hover": 0.4,
+     "walk": [
+      [
+       "w2",
+       -2.4,
+       12
+      ]
+     ]
+    },
+    {
+     "id": "h5",
+     "at": [
+      3,
+      1,
+      0
+     ],
+     "style": "firefly",
+     "scale": 0.7,
+     "z": 6.5,
+     "hover": 0.4,
+     "walk": [
+      [
+       "w2",
+       1.7999999999999998,
+       13
+      ]
+     ]
+    },
+    {
+     "id": "h6",
+     "at": [
+      0,
+      -16,
+      0
+     ],
+     "style": "firefly",
+     "scale": 0.7,
+     "z": 8,
+     "hover": 0.4,
+     "walk": [
+      [
+       "w2",
+       0.0,
+       -4
+      ]
+     ]
+    },
+    {
+     "id": "h7",
+     "at": [
+      -6,
+      -20,
+      0
+     ],
+     "style": "firefly",
+     "scale": 0.7,
+     "z": 6,
+     "hover": 0.4,
+     "walk": [
+      [
+       "w2",
+       -3.5999999999999996,
+       -8
+      ]
+     ]
+    },
+    {
+     "id": "h8",
+     "at": [
+      6,
+      -18,
+      0
+     ],
+     "style": "firefly",
+     "scale": 0.7,
+     "z": 7,
+     "hover": 0.4,
+     "walk": [
+      [
+       "w2",
+       3.5999999999999996,
+       -6
+      ]
+     ]
+    },
+    {
+     "id": "h9",
+     "at": [
+      1,
+      4,
+      0
+     ],
+     "style": "firefly",
+     "scale": 0.7,
+     "z": 5,
+     "hover": 0.4,
+     "walk": [
+      [
+       "w2",
+       0.6,
+       16
+      ]
+     ]
+    },
+    {
+     "id": "h10",
+     "at": [
+      -2,
+      -3,
+      0
+     ],
+     "style": "firefly",
+     "scale": 0.7,
+     "z": 9,
+     "hover": 0.4,
+     "walk": [
+      [
+       "w2",
+       -1.2,
+       9
+      ]
+     ]
+    },
+    {
+     "id": "h11",
+     "at": [
+      4,
+      -12,
+      0
+     ],
+     "style": "firefly",
+     "scale": 0.7,
+     "z": 8.5,
+     "hover": 0.4,
+     "walk": [
+      [
+       "w2",
+       2.4,
+       0
+      ]
+     ]
+    }
+   ],
+   "life": [
+    0,
+    0
+   ],
+   "shots": [
+    {
+     "at": 0,
+     "on": "lily",
+     "size": "wide",
+     "height": "high",
+     "az": 0
+    },
+    {
+     "at": "w5",
+     "on": "lily",
+     "size": "medium",
+     "height": "chest",
+     "az": 10,
+     "follow": true
+    }
+   ]
+  },
+  {
+   "text": "Then, for the very first time...",
+   "set": "snow_village",
+   "place": {
+    "me": [
+     0,
+     0,
+     0
+    ],
+    "lily": [
+     3,
+     -1,
+     60
+    ]
+   },
+   "do": [
+    {
+     "who": "lily",
+     "do": "hug",
+     "to": "me",
+     "at": 0
+    },
+    {
+     "who": "me",
+     "do": "face",
+     "face": "shock",
+     "at": "w4"
+    }
+   ],
+   "life": [
+    0,
+    0
+   ],
+   "shots": [
+    {
+     "at": 0,
+     "on": [
+      "me",
+      "lily"
+     ],
+     "size": "medium",
+     "height": "chest",
+     "az": 50
+    },
+    {
+     "at": "w4",
+     "on": "me",
+     "size": "close",
+     "height": "chest",
+     "az": -15
+    }
+   ]
+  },
+  {
+   "text": "I laughed too.",
+   "set": "snow_village",
+   "place": {
+    "me": [
+     0,
+     0,
+     0
+    ]
+   },
+   "do": [
+    {
+     "who": "me",
+     "do": "face",
+     "face": "joy",
+     "at": "w1"
+    },
+    {
+     "who": "me",
+     "do": "turkey",
+     "id": "fme",
+     "at": "w2+0.2"
+    }
+   ],
+   "turkeys": [
+    {
+     "id": "fme",
+     "at": "me",
+     "style": "firefly",
+     "scale": 0.8,
+     "z": 2,
+     "hover": 0.3,
+     "show": "w2+0.2",
+     "z_keys": [
+      [
+       "w2+0.2",
+       2
+      ],
+      [
+       "w2+0.9",
+       4.5
+      ]
+     ]
+    }
+   ],
+   "life": [
+    0,
+    0
+   ],
+   "sfx": [
+    [
+     "sparkle",
+     "w1",
+     0.4
+    ]
+   ]
+  },
+  {
+   "text": "Turns out, I just needed someone to laugh with.",
+   "set": "snow_village",
+   "place": {
+    "me": [
+     0,
+     0,
+     0
+    ],
+    "lily": [
+     -3.5,
+     -1,
+     -35
+    ],
+    "mom": [
+     3.8,
+     -1.5,
+     35
+    ]
+   },
+   "do": [
+    {
+     "who": "me",
+     "do": "face",
+     "face": "joy",
+     "at": 0
+    },
+    {
+     "who": "lily",
+     "do": "face",
+     "face": "joy",
+     "at": "w2"
+    },
+    {
+     "who": "mom",
+     "do": "face",
+     "face": "happy",
+     "at": "w4"
+    }
+   ],
+   "turkeys": [
+    {
+     "id": "e0",
+     "at": [
+      -5,
+      -8,
+      0
+     ],
+     "style": "firefly",
+     "scale": 0.6,
+     "z": 7,
+     "hover": 0.4
+    },
+    {
+     "id": "e1",
+     "at": [
+      -2,
+      -10,
+      0
+     ],
+     "style": "firefly",
+     "scale": 0.6,
+     "z": 7,
+     "hover": 0.4
+    },
+    {
+     "id": "e2",
+     "at": [
+      2,
+      -8,
+      0
+     ],
+     "style": "firefly",
+     "scale": 0.6,
+     "z": 6,
+     "hover": 0.4
+    },
+    {
+     "id": "e3",
+     "at": [
+      6,
+      -9,
+      0
+     ],
+     "style": "firefly",
+     "scale": 0.6,
+     "z": 5,
+     "hover": 0.4
+    },
+    {
+     "id": "e4",
+     "at": [
+      0,
+      -14,
+      0
+     ],
+     "style": "firefly",
+     "scale": 0.6,
+     "z": 8,
+     "hover": 0.4
+    },
+    {
+     "id": "e5",
+     "at": [
+      -6,
+      -16,
+      0
+     ],
+     "style": "firefly",
+     "scale": 0.6,
+     "z": 6,
+     "hover": 0.4
+    },
+    {
+     "id": "e6",
+     "at": [
+      6,
+      -15,
+      0
+     ],
+     "style": "firefly",
+     "scale": 0.6,
+     "z": 7,
+     "hover": 0.4
+    },
+    {
+     "id": "e7",
+     "at": [
+      -3,
+      -12,
+      0
+     ],
+     "style": "firefly",
+     "scale": 0.6,
+     "z": 9,
+     "hover": 0.4
+    }
+   ],
+   "life": [
+    0,
+    0
+   ],
+   "look": {
+    "exposure": 0.35
+   },
+   "shots": [
+    {
+     "at": 0,
+     "on": [
+      "me",
+      "lily",
+      "mom"
+     ],
+     "size": "medium",
+     "height": "chest",
+     "az": 0
+    },
+    {
+     "at": "w4",
+     "on": "me",
+     "size": "close",
+     "height": "chest",
+     "az": 0
+    }
+   ]
+  }
+ ],
+ "keywords": [
+  "laugh",
+  "laughed",
+  "firefly",
+  "fireflies"
+ ]
+}

@@ -1,0 +1,14 @@
+# Installed for you by:  python setup_check.py --fix
+numpy
+scipy
+pillow
+opencv-python-headless
+soundfile
+pocketsphinx
+edge-tts
+requests
+python-dotenv
+google-auth
+google-auth-oauthlib
+google-auth-httplib2
+google-api-python-client

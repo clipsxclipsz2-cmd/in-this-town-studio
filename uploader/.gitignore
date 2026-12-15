@@ -1,0 +1,6 @@
+.env
+youtube_token.pickle
+uploader.log
+upload_analytics.json
+__pycache__/
+tiktok_token.json

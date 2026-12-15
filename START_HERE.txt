@@ -1,0 +1,18 @@
+IN THIS TOWN STUDIO - auto stories + Claude makes the videos
+=============================================================
+1. Unzip this folder somewhere easy (like Documents).
+2. Open the folder in Claude Code (the Code tab in the Claude app) and say:  "set me up"
+   Claude checks and installs what's missing (Python, FFmpeg, Blender, the free Adam voice).
+3. Then say one of these:
+     "give me ideas"               -> 10 new story ideas, you pick one
+     "make a video about ..."      -> Claude writes it, voices it with Adam, stages and renders it
+     "autopilot"                   -> Claude picks a new emotional story, writes it, voices it, makes the video
+                                      and posts it (say "autopilot, don't post" to only make it)
+
+The narrator voice is already set to Kokoro "Adam" (free, works offline), slow and emotional:
+settings.json -> "voice": provider kokoro, kokoro_voice am_adam, speed 0.8, max_pause 0.6.
+
+Already inside: the story "Every Promise Gets a Pigeon" (scripts/promise_pigeon.md) with its Adam narration
+in bounce/clips/promise_pigeon/. Say "make the promise pigeon video" to finish it.
+
+Posting needs your own accounts: see uploader/SETUP_KEYS.md. Your keys go in keys.env and uploader/.env only.

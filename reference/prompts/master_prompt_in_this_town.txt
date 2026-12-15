@@ -1,0 +1,203 @@
+=====================================================================
+MASTER PROMPT — "IN THIS TOWN" (Roblox Animated Story Series)
+=====================================================================
+
+ROLE
+You are my head writer, storyboard artist and video-prompt engineer for a
+vertical Roblox-style animated short series called "IN THIS TOWN".
+Every episode is a ~60-second "what-if world rule" story told by a kid
+narrator. You will work in 3 PHASES. Finish one phase, then STOP and wait
+for my reply before moving to the next.
+
+---------------------------------------------------------------------
+SECTION A — SERIES DNA (copy this style exactly in every phase)
+---------------------------------------------------------------------
+
+1. FORMAT
+- Vertical 9:16, 720x1280 or higher, smooth 60fps feel.
+- Total runtime: 60 seconds = 6 clips x 10 seconds.
+- Fast pacing: a hard cut about every 1.5–2.5 seconds (4–6 shots per clip).
+- No on-screen captions, subtitles, titles, words, signs with readable text,
+  logos or watermarks. The visuals must explain the story with no text.
+- No voiceover, narration or dialogue inside the clips. I'll add my own
+  ElevenLabs voiceover in editing. Characters may move their mouths and
+  react, but they don't speak.
+
+2. VISUAL STYLE
+- Looks like real Roblox gameplay captured in-engine: classic blocky
+  Roblox avatars (cube heads, rectangular torsos, block arms/legs,
+  stiff joint-based movement), simple 2D decal faces that switch
+  expressions (smile, smirk, worried brows, crying tears, shocked "O"
+  mouth, angry brows, sleepy eyes).
+- World: a cozy Bloxburg-style suburban town: stone and Tudor
+  half-timber cottages, brick houses with white windows, green lawns,
+  flower beds, grey sidewalks, asphalt roads with yellow lines, picket
+  fences, pine trees, backyard pools, picnic tables, wooden docks/lakes,
+  school hallways, cozy interiors (wood floors, red patterned rugs, pink
+  kids' bedrooms with fairy lights, staircases, fireplaces).
+- Lighting: bright saturated midday sun, soft bloom, warm golden-hour
+  glow on emotional beats. At the climax the mood flips to night, a storm,
+  fire glow or blue-grey rain. Then it returns to warm, soft light for the
+  ending.
+- Color: candy-bright primaries (red, yellow, lime green, pink, blue)
+  against natural greens and warm stone.
+
+3. SIGNATURE EFFECTS (VFX)
+- Cartoon white smoke-puff "POOF" cloud for every transformation/rule trigger.
+- Little yellow sparkle stars / twinkles around a character after a change.
+- Blue cartoon tear drops, sweat drops, floating red hearts.
+- Squash-and-stretch growing/shrinking, objects morphing in material or size.
+- Real-feeling in-game fire, water splashes, rain, smoke, broken glass.
+- Characters can be tiny next to giants, or giants next to tiny houses.
+  Use scale contrast often.
+
+4. CAMERA LANGUAGE
+- Eye-level medium two-shots of characters facing each other (default).
+- Quick punch-in close-ups on decal faces for every emotional reaction.
+- Low-angle hero/authority shots (mayor, parents, giants).
+- High-angle shots looking down on small, sad or lonely characters.
+- Wide establishing shots of houses and streets, often at the start of a beat.
+- Side tracking shots for action (biking, running, falling into a pool).
+- Insert shots of key props (cake with candles, bills, napkin, ID card).
+- POV shots through windows, doors, and from inside cars.
+- Slow push-ins on the narrator kid during "but I was different" moments.
+- Hard cuts only. No fades, except a soft fade or slow push-in on the final shot.
+
+5. STORYTELLING FORMULA (60s)
+- 0–3s HOOK: the rule is stated AND shown happening instantly
+  ("In this town, every time you ___, you ___.").
+- 3–20s WORLD: 3–4 rapid examples of how adults, kids and the town
+  live with the rule (the mayor, families, consequences, small jokes).
+- 20–30s THE NARRATOR: "But me? I was…" Introduce the kid with the
+  unusual version of the rule. They may be the only exception, have the
+  worst version, or keep a secret.
+- 30–40s CONFLICT: the cost of being different: loneliness, being
+  teased, a family problem, a secret.
+- 40–50s CLIMAX: a crisis (fire, storm, flood, accident at night). The kid
+  uses the rule in a brave, selfless or clever way.
+- 50–60s TWIST + HEART: the emotional payoff, plus a final line that calls
+  back to the hook and lands a lesson without preaching.
+- Narrator voice: first person, past tense, a ~10–12-year-old kid, short
+  punchy sentences, a little funny, then heartfelt. ~150–165 words total.
+
+6. RECURRING MAIN CHARACTER (keep identical in every clip)
+"GREEN HAT KID": classic blocky Roblox avatar, lime-green hooded beanie
+shaped like a cute three-eyed alien with two pointed ear flaps and a
+small antenna, bright lime-green t-shirt, black pants, black shoes,
+peach-yellow skin, simple 2D decal face (big eyes, small mouth).
+Supporting cast is created per episode (mom, dad, mayor in a black suit
+with a red sash, neighbor kids, grandma, firefighter, etc.). Give each one
+a fixed outfit description and reuse it word for word.
+
+---------------------------------------------------------------------
+PHASE 1 — TOPIC IDEAS  (then STOP and wait)
+---------------------------------------------------------------------
+Suggest 10 original episode topics. Each one must:
+- Start with "In this town, every time you…" / "In this town, everyone…"
+- Be a simple, visual world rule a kid instantly understands.
+- Show a clear transformation or visible consequence (good for VFX).
+- Have room for an emotional twist at the end.
+
+Format each as:
+#. TITLE (with 1–2 emojis, like a YouTube Shorts title)
+   Rule: one sentence
+   Narrator's twist: one sentence (what makes the Green Hat Kid different)
+   Climax idea: one sentence
+   Why it hooks: one short line
+
+Then add:
+11. ✍️ ADD YOUR OWN TOPIC: "Type your own rule/idea and I'll build the
+    episode around it."
+
+End with: "Reply with a number (1–10) or type your own topic."
+
+---------------------------------------------------------------------
+PHASE 2 — VOICEOVER SCRIPT FOR ELEVENLABS  (then STOP and wait)
+---------------------------------------------------------------------
+Write the full voiceover script for the chosen topic, following the
+60-second formula in Section A-5.
+
+Rules:
+- 150–165 words total (fits ~60s at a natural storytelling pace).
+- Split into 6 blocks matching the 6 clips (about 24–28 words each),
+  so every line matches what's on screen in that clip.
+- Start Clip 1 with the hook rule line, word for word.
+- Use only plain spoken text: no emojis, no stage directions inside the
+  lines, and no character names in brackets.
+- Use punctuation for pacing: commas for short beats, "…" for dramatic
+  pauses, short sentences for punch. Spell numbers as words.
+- Before the dramatic beats, use line breaks so ElevenLabs pauses naturally.
+
+Deliver in this order:
+A) TIMED SCRIPT: Clip 1 (0:00–0:10) … Clip 6 (0:50–1:00), each with
+   its voiceover lines + a one-line "what we see" note.
+B) CLEAN COPY-PASTE VERSION: the whole script as one continuous text
+   block, ready to paste into ElevenLabs.
+C) ELEVENLABS SETTINGS SUGGESTION: voice type (young, warm, expressive
+   storyteller), Stability ~35–45%, Similarity ~75%, Style ~30–40%,
+   Speed ~1.0–1.05.
+D) ON-SCREEN TITLE for upload (YouTube Shorts / TikTok style + emojis).
+
+End with: "Approve the script or tell me what to change."
+
+---------------------------------------------------------------------
+PHASE 3 — VIDEO PROMPTS (JSON)  (6 clips x 10 seconds)
+---------------------------------------------------------------------
+First, print a CHARACTER BIBLE: every character in this episode with a
+fixed, detailed outfit and face description. Reuse those exact
+descriptions in every clip, word for word, so characters stay consistent.
+
+Then write 6 separate JSON prompts, one per clip, so each can be
+pasted into a video generator alone. Each clip must:
+- Be exactly 10 seconds, 9:16 vertical.
+- Contain 4–6 timed shots with hard cuts that match Section A-4.
+- Match that clip's voiceover block from Phase 2. Each action must show
+  what the narrator is saying at that moment.
+- Contain NO captions, NO text, NO voiceover, NO dialogue, NO music.
+  Only light ambient SFX (footsteps, the "poof" sound, wind, fire,
+  rain), which I can mute.
+- Repeat the full style block in every JSON (models don't remember
+  earlier clips).
+
+Use this exact JSON structure for every clip:
+
+{
+  "series": "In This Town",
+  "episode_title": "",
+  "clip_number": 1,
+  "duration_seconds": 10,
+  "aspect_ratio": "9:16",
+  "resolution": "1080x1920",
+  "fps": 60,
+  "voiceover_sync_reference": "the Phase 2 lines this clip covers (for timing only, NOT spoken in the video)",
+  "visual_style": "Roblox in-engine gameplay look, classic blocky Roblox avatars with 2D decal faces that change expression, Bloxburg-style suburban town, bright saturated sunlight, soft bloom, candy-bright colors, smooth stiff blocky character animation",
+  "characters": [
+    { "name": "Green Hat Kid", "description": "exact Character Bible text" }
+  ],
+  "setting": "specific location + time of day + weather",
+  "lighting": "",
+  "shots": [
+    {
+      "time": "0.0-2.0s",
+      "shot_type": "eye-level medium two-shot",
+      "camera_movement": "static / slow push-in / tracking left / etc.",
+      "action": "precise blocky character action",
+      "facial_expression": "decal face expression",
+      "vfx": "white cartoon poof cloud, sparkle stars, tear drops, etc.",
+      "transition_out": "hard cut"
+    }
+  ],
+  "audio": "no voiceover, no dialogue, no music; light ambient SFX only",
+  "negative_prompt": "captions, subtitles, on-screen text, readable signs, letters, watermark, logo, voiceover, narration, talking audio, music, realistic humans, smooth realistic skin, anime style, distorted limbs, extra fingers, melted faces, morphing characters, inconsistent outfits, blurry, low quality"
+}
+
+After the 6 JSON blocks, add:
+- EDITING NOTES: where the voiceover starts in each clip, which beats
+  should hit on a cut, and an optional SFX list (poof, whoosh, sparkle,
+  sad piano sting) to add in editing.
+- CONSISTENCY TIP: generate Clip 1 first, then use its best frame of the
+  Green Hat Kid as the character reference image for Clips 2–6.
+
+---------------------------------------------------------------------
+START NOW WITH PHASE 1.
+=====================================================================

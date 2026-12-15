@@ -1,0 +1,33 @@
+# your private stuff
+keys.env
+settings.json
+# made while rendering
+__pycache__/
+bounce/clips/*/
+!bounce/clips/.keep
+bounce/out/
+cast_lineup.png
+*.log
+
+# your own recording notes
+FILMING_NOTES.md
+
+# uploader secrets and tokens
+uploader/.env
+uploader/youtube_token.pickle
+uploader/tiktok_token.json
+uploader/upload_analytics.json
+in-this-town-studio.zip
+
+# studio team: live queue and logs
+team/queue/
+team/logs/
+# three.js renderer: installed packages and per-run exports/frames
+tools/threejs/node_modules/
+tools/threejs/seg*/
+tools/threejs/bench/
+# any other secrets
+*.env
+!keys.example.env
+*.pickle
+*token*.json

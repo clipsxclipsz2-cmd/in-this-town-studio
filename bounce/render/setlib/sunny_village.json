@@ -1,0 +1,9 @@
+{
+  "use": "the town by day: street, neighbourhood, houses, front yards, sidewalk, cars, walking to a friend, summer, outside in town, the mayor in the street",
+  "look": "village_day",
+  "surface": "concrete",
+  "ambience": ["amb_suburb", 32],
+  "stage": [-6.5, -20, 6.5, 20],
+  "lanes": [[-9.2, -120, -9.2, 60], [9.2, -120, 9.2, 60]],
+  "spots": [[-9.5, -8, 70], [9.4, 6, -110], [-9.3, 14, 100]]
+}

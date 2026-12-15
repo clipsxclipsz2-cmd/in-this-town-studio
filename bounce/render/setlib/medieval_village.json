@@ -1,0 +1,42 @@
+{
+  "use": "old storybook village, medieval village, village square, market day, farmers, peasants, cottages, well, chapel, tavern, bakery, blacksmith, fairy tale town, windmill, fields",
+  "look": "village_day",
+  "surface": "grass",
+  "ambience": ["amb_park", 30],
+  "stage": [-14, -8, 14, 12],
+  "regions": [[[-34, -44, 34, 24], "concrete"], [[-130, -4.5, 130, 4.5], "concrete"]],
+  "lanes": [[-40, -32, 40, -32], [-40, 22, 40, 22]],
+  "spots": [[-21, -16, 60], [21, -16, -60], [-24, 10, 120], [24, 10, -120]],
+  "plots": [
+    {"x": -70, "y": -20, "face": [0, -10], "note": "left, past the lane (free)"},
+    {"x": 70, "y": -20, "face": [0, -10], "note": "right, past the lane (free)"},
+    {"x": -30, "y": -78, "face": [0, -10], "note": "back-left behind the square (free)"},
+    {"x": 30, "y": -78, "face": [0, -10], "note": "back-right behind the square (free)"},
+    {"x": -36, "y": 62, "face": [0, -10], "note": "behind the camera, left (free)"},
+    {"x": 36, "y": 62, "face": [0, -10], "note": "behind the camera, right (free)"}
+  ],
+  "buildings": [
+    {"kind": "well", "x": 0, "y": -20, "occ": true},
+    {"kind": "stall", "x": -18, "y": -27, "face": [0, 0], "occ": true, "seed": 3},
+    {"kind": "stall", "x": 18, "y": -27, "face": [0, 0], "occ": true, "seed": 8},
+    {"kind": "chapel", "x": 0, "y": -57, "yaw": 0},
+    {"kind": "cottage", "x": -20, "y": -42, "face": [0, -10], "seed": 1},
+    {"kind": "house", "x": 20, "y": -42, "face": [0, -10], "seed": 2},
+    {"kind": "tavern", "x": -34, "y": -29, "face": [0, -10]},
+    {"kind": "shop", "x": 34, "y": -29, "face": [0, -10], "seed": 4},
+    {"kind": "house", "x": -36, "y": -13, "face": [0, -10], "seed": 5, "color": "#f2c6a0"},
+    {"kind": "bakery", "x": 36, "y": -13, "face": [0, -10]},
+    {"kind": "cottage", "x": -35, "y": 10, "face": [0, -10], "seed": 7},
+    {"kind": "blacksmith", "x": 35, "y": 10, "face": [0, -10]},
+    {"kind": "house", "x": -26, "y": 26, "face": [0, -10], "seed": 9},
+    {"kind": "cottage", "x": 26, "y": 26, "face": [0, -10], "seed": 10},
+    {"kind": "cottage", "x": -15, "y": 54, "face": [0, -10], "seed": 11},
+    {"kind": "house", "x": 15, "y": 54, "face": [0, -10], "seed": 12},
+    {"kind": "windmill", "x": -60, "y": -130, "face": [0, 0]},
+    {"kind": "stable", "x": -70, "y": -45, "face": [-100, -70]},
+    {"kind": "haystack", "x": -82, "y": -95},
+    {"kind": "haystack", "x": -78, "y": -98},
+    {"kind": "cart", "x": -62, "y": -78, "yaw": 20},
+    {"kind": "tower", "x": 120, "y": -150, "height": 26, "seed": 2}
+  ]
+}

@@ -1,0 +1,23 @@
+﻿<!DOCTYPE html><html><head>
+<script type="importmap">{"imports":{"three":"/node_modules/three/build/three.module.js","three/addons/":"/node_modules/three/examples/jsm/"}}</script>
+</head><body><script type="module">
+import * as THREE from 'three';
+import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js';
+const g = await new GLTFLoader().loadAsync('/seg0/scene.glb');
+const t = await fetch('/seg0/cam.json').then(r => r.json());
+console.log('anims', g.animations.map(a => a.name + ':' + a.duration.toFixed(2) + ':' + a.tracks.length).join(' '));
+const big = [];
+const mats = new Map();
+g.scene.updateMatrixWorld(true);
+g.scene.traverse(o => {
+  if (o.isMesh) {
+    const b = new THREE.Box3().setFromObject(o); const s = b.getSize(new THREE.Vector3());
+    if (s.x > 20 || s.z > 20 || s.y > 15) big.push(o.name + ' ' + s.toArray().map(v => v.toFixed(0)).join('x') + ' mat=' + o.material.name + ' col=' + o.material.color?.getHexString() + ' map=' + !!o.material.map + ' trans=' + o.material.transparent);
+    const m = o.material; mats.set(m.name, (m.color?.getHexString() || '') + ' e=' + (m.emissive?.getHexString() || '') + ' map=' + !!m.map);
+  }
+});
+const seen = new Set(); g.scene.traverse(o => { if (o.isMesh && !seen.has(o.material.name)) { seen.add(o.material.name); const m=o.material; if (/glow|snowflake|rbx|light|neon|bulb|lamp|win/i.test(m.name)) console.log(m.name, m.type, 'col', m.color.getHexString(), 'em', m.emissive?.getHexString(), m.emissiveIntensity, 'vc', m.vertexColors, 'hasCOLOR', !!o.geometry.attributes.color, 'map', !!m.map, 'emap', !!m.emissiveMap); } });
+console.log('cam0', JSON.stringify(t.frames[0]).slice(0,300));
+window.DONE = true;
+</script></body></html>
+
