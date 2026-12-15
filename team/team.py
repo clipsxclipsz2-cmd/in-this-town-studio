@@ -41,7 +41,7 @@ PY = sys.executable
 sys.path.insert(0, ROOT)
 import settings as _settings  # noqa: E402
 
-DEFAULTS = dict(render_slots=3, render_at_once=1, renderer="blender", segment_jobs=None, render_profile="final",
+DEFAULTS = dict(render_slots=3, render_at_once=1, renderer="threejs", segment_jobs=None, render_profile="final",
                 watch_seconds=60)
 PROFILES = {
     "final": ["--res", "1080x1920", "--samples", "24", "--quality", "final"],

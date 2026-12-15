@@ -18,8 +18,9 @@
   "team": {
     "render_slots": 3,
     "render_at_once": 1,
-    "renderer": "blender",
+    "renderer": "threejs",
     "render_profile": "final",
     "watch_seconds": 60
-  }
+  },
+  "renderer": "threejs"
 }

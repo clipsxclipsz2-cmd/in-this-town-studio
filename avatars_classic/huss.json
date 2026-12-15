@@ -1,0 +1,19 @@
+{
+  "name": "huss",
+  "role": "Huss: basketball kid, everyone chants his name",
+  "height": 1.0,
+  "body_colors": {
+    "head": "#8D5A3B",
+    "torso": "#8D5A3B",
+    "left_arm": "#8D5A3B",
+    "right_arm": "#8D5A3B",
+    "left_leg": "#8D5A3B",
+    "right_leg": "#8D5A3B"
+  },
+  "face": "assets/generated/faces_classic/neutral.png",
+  "accessories": [
+    78195816190825
+  ],
+  "shirt": "C:\\Users\\paezc\\Claude Code\\K\\in-this-town-studio\\in-this-town-studio\\assets\\generated\\clothes\\huss_shirt.png",
+  "pants": "C:\\Users\\paezc\\Claude Code\\K\\in-this-town-studio\\in-this-town-studio\\assets\\generated\\clothes\\huss_pants.png"
+}

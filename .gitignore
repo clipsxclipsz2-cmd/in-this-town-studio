@@ -31,3 +31,7 @@ tools/threejs/bench/
 !keys.example.env
 *.pickle
 *token*.json
+
+# meme audio clips from other creators: used locally, never published in the repo
+assets/sfx/meme/
+assets/generated/clothes/*.psd

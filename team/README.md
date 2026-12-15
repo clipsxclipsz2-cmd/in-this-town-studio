@@ -9,7 +9,7 @@ Five teammates make each episode. Two are Claude (they need judgment), three are
  team/queue/stage   ->  STAGER + ADAM VOICE (Claude: .claude/agents/town-stager.md)
                          plan.json, "voice_speedup" for this story, Adam narration, check = 0 problems
  team/queue/render  ->  RENDER (script: py team/team.py render)
-                         one queue, 3 slots, team.render_at_once at a time (default 1: Blender fills the GPU)
+                         one queue, 3 slots; three.js draws each clip, 3 segments at once
  team/queue/mix     ->  MIX (script: py team/team.py mix)
                          join frames, grade, captions, sound effects, f4b.mp3 under the Adam voice -> out.mp4
  team/queue/upload  ->  UPLOAD (script: py team/team.py upload)
@@ -42,7 +42,7 @@ py team/team.py retry <slug>
 |---|---|---|
 | render_slots | 3 | slots in the render queue |
 | render_at_once | 1 | how many renders run at the same time (max = slots) |
-| renderer | blender | label only for now; three.js is in tools/threejs (manual) |
+| renderer | threejs | the only renderer: Blender just builds and exports the scene, three.js draws it (tools/threejs) |
 | render_profile | final | `final` 1080x1920 or `preview` 540x960 |
 | segment_jobs | render_jobs | Blender segments per clip at the same time |
 | watch_seconds | 60 | how often `run --watch` looks for new work |

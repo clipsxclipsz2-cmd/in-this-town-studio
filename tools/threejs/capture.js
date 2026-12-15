@@ -1,8 +1,8 @@
 // Serves this folder, opens render.html in headless Edge, and saves every frame of a segment as PNG.
-//   node capture.js <seg> <outdir>
+//   node capture.js <seg> <outdir> [look]
 const http = require('http'), fs = require('fs'), path = require('path');
 const { chromium } = require('playwright-core');
-const [seg, outdir] = process.argv.slice(2);
+const [seg, outdir, look = 'winter_night'] = process.argv.slice(2);
 const ROOT = __dirname;
 const TYPES = { '.html': 'text/html', '.js': 'text/javascript', '.json': 'application/json', '.glb': 'model/gltf-binary' };
 const server = http.createServer((req, res) => {
@@ -19,7 +19,7 @@ const server = http.createServer((req, res) => {
   page.on('console', m => { if (m.type() === 'error') console.error('page:', m.text()); });
   page.on('pageerror', e => console.error('pageerror:', e.message));
   const t0 = Date.now();
-  await page.goto(`http://127.0.0.1:${port}/render.html?seg=${seg}`);
+  await page.goto(`http://127.0.0.1:${port}/render.html?seg=${seg}&look=${look}`);
   await page.waitForFunction('window.READY === true', null, { timeout: 120000 });
   const n = await page.evaluate('window.FRAMES');
   fs.mkdirSync(outdir, { recursive: true });

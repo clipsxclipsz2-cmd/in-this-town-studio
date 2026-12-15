@@ -35,8 +35,13 @@ ap.add_argument("--ambience", action="store_true", help="add per-set ambience be
 ap.add_argument("--jobs", type=int, default=3, help="segments rendered at the same time")
 ap.add_argument("--grade", default="vivid", help="colour grade preset from grade.py, or none")
 ap.add_argument("--music-db", default="21", help="music bed level under the voice, dB")
+ap.add_argument("--renderer", default=None, help="threejs (studio default, settings.json) or blender (legacy)")
 args = ap.parse_args()
 clip = os.path.abspath(args.clip)
+if not args.renderer:
+    sys.path.insert(0, ROOT)
+    import settings as _s0
+    args.renderer = _s0.load().get("renderer", "threejs")
 
 spec = importlib.util.spec_from_file_location("story", os.path.join(clip, "story.py"))
 story = importlib.util.module_from_spec(spec)
@@ -48,7 +53,48 @@ segs = list(range(len(story.SEGMENTS))) if not args.segs else [int(s) for s in a
 if not args.only_post:
     from concurrent.futures import ThreadPoolExecutor
 
+    TJS = os.path.join(ROOT, "tools", "threejs")
+
+    def render_seg_threejs(i):
+        """The studio's renderer: bake the motion, export the scene from Blender (no rendering), draw in three.js."""
+        out = os.path.join(clip, "segs", str(i))
+        env = dict(os.environ, SEG=str(i), STUDIO=ROOT)
+        r = subprocess.run([sys.executable, os.path.join(B, "run.py"), os.path.join(clip, "story.py"), "--fps", str(FPS),
+                            "--curves", "--out", out], env=env, capture_output=True, text=True)
+        if "baked" not in r.stdout:
+            print("segment %d bake FAILED" % i, r.stdout[-1500:], r.stderr[-1500:], flush=True)
+            return False
+        sys.path.insert(0, ROOT)
+        import settings as _st
+        sys.path[:0] = [os.path.join(B, "core")]
+        import setinfo
+        set_name = story.SEGMENTS[i][3]
+        look = (setinfo.SETS.get(set_name) or setinfo.SETS.get(set_name.replace("_night", "")) or {}).get("look", "day")
+        if set_name.endswith("_night"):
+            look = "night"
+        tag = "_%s_%d" % (os.path.basename(clip), i)
+        work = os.path.join(TJS, "seg" + tag)
+        r = subprocess.run([_st.blender_exe(), "-b", "--python", os.path.join(TJS, "export_gltf.py"), "--",
+                            os.path.join(out, "bake.json"), work, "--res", "1080x1920"], env=env,
+                           capture_output=True, text=True)
+        if not os.path.exists(os.path.join(work, "scene.glb")):
+            print("segment %d export FAILED" % i, r.stdout[-1500:], r.stderr[-1500:], flush=True)
+            return False
+        fdir_i = os.path.join(out, "frames")
+        shutil.rmtree(fdir_i, ignore_errors=True)
+        r = subprocess.run(["node", os.path.join(TJS, "capture.js"), tag, fdir_i, look], cwd=TJS,
+                           capture_output=True, text=True)
+        shutil.rmtree(work, ignore_errors=True)
+        ok = bool(glob.glob(os.path.join(fdir_i, "*.png")))
+        print("segment %d %s %s (three.js, %s) %s" % (i, story.SEGMENTS[i][0], "ok" if ok else "FAILED", look,
+                                                     r.stdout.strip()), flush=True)
+        if not ok:
+            print(r.stdout[-1500:], r.stderr[-1500:], flush=True)
+        return ok
+
     def render_seg(i):
+        if args.renderer == "threejs":
+            return render_seg_threejs(i)
         out = os.path.join(clip, "segs", str(i))
         cmd = [sys.executable, os.path.join(B, "run.py"), os.path.join(clip, "story.py"), "--fps", str(FPS),
                "--res", args.res, "--samples", str(args.samples), "--sheet-only", "--out", out]

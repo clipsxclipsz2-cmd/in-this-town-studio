@@ -21,18 +21,27 @@ renderer.shadowMap.enabled = true;
 renderer.shadowMap.type = THREE.PCFSoftShadowMap;
 document.body.appendChild(renderer.domElement);
 
+// look of the set (setinfo.py "look"): night / winter_night / day / village_day / room / hall / dusk ...
+const look = new URLSearchParams(location.search).get('look') || 'winter_night';
+const NIGHT = /night|deadend/.test(look), INSIDE = /room|hall/.test(look) && !NIGHT, DUSK = look === 'dusk';
+const SNOW = look === 'winter_night' || look === 'north_pole';
+const L = NIGHT ? { sky: 0x1b2a6b, fog: 0x2a3a86, hemiSky: 0x8fa6ff, hemiGround: 0x2a2f55, hemi: 1.1, key: 0xbfd0ff, keyI: 2.2, exp: 0.8, warm: 60 }
+  : INSIDE ? { sky: 0xf1e3c8, fog: 0xf1e3c8, hemiSky: 0xfff4e0, hemiGround: 0x9c8466, hemi: 1.6, key: 0xfff0d8, keyI: 2.4, exp: 1.0, warm: 45 }
+  : DUSK ? { sky: 0xf2a477, fog: 0xe9a07a, hemiSky: 0xffd2a8, hemiGround: 0x5a4a6a, hemi: 1.3, key: 0xffc890, keyI: 2.6, exp: 0.9, warm: 20 }
+  : { sky: 0x6fb8f0, fog: 0x9fd0f5, hemiSky: 0xcfe6ff, hemiGround: 0x6a7a4a, hemi: 0.75, key: 0xfff1d6, keyI: 2.0, exp: 0.72, warm: 0 };
+renderer.toneMappingExposure = L.exp;
 const scene = new THREE.Scene();
-scene.background = new THREE.Color(0x1b2a6b);           // night sky, like the reference frames
-scene.fog = new THREE.Fog(0x2a3a86, 30, 140);
-scene.add(new THREE.HemisphereLight(0x8fa6ff, 0x2a2f55, 1.1));
-const moon = new THREE.DirectionalLight(0xbfd0ff, 2.2);
-moon.position.set(-20, 40, 25);
+scene.background = new THREE.Color(L.sky);
+scene.fog = new THREE.Fog(L.fog, NIGHT ? 30 : 70, NIGHT ? 140 : 320);
+scene.add(new THREE.HemisphereLight(L.hemiSky, L.hemiGround, L.hemi));
+const moon = new THREE.DirectionalLight(L.key, L.keyI);   // the moon at night, the sun by day
+moon.position.set(NIGHT ? -20 : 18, 40, 25);
 moon.castShadow = true;
 moon.shadow.mapSize.set(2048, 2048);
 Object.assign(moon.shadow.camera, { left: -30, right: 30, top: 30, bottom: -30, near: 1, far: 120 });
 moon.shadow.bias = -0.0005;
 scene.add(moon);
-const warm = new THREE.PointLight(0xffc27a, 60, 40, 1.6);  // string-light glow over the street
+const warm = new THREE.PointLight(0xffc27a, L.warm, 40, 1.6);  // string-light glow over the street / lamp inside
 warm.position.set(0, 9, -6);
 scene.add(warm);
 
@@ -42,12 +51,13 @@ for (let i = 0; i < N; i++) { seed.push([Math.random() * 60 - 30, Math.random() 
 const snowGeo = new THREE.BufferGeometry();
 snowGeo.setAttribute('position', new THREE.BufferAttribute(snowPos, 3));
 const snow = new THREE.Points(snowGeo, new THREE.PointsMaterial({ color: 0xffffff, size: 0.05, sizeAttenuation: true, fog: true, transparent: true, opacity: 0.8 }));
+snow.visible = SNOW;
 scene.add(snow);
 
 const camera = new THREE.PerspectiveCamera(40, W / H, 0.05, 500);
 const composer = new EffectComposer(renderer);
 composer.addPass(new RenderPass(scene, camera));
-composer.addPass(new UnrealBloomPass(new THREE.Vector2(W, H), 0.35, 0.35, 0.95));
+composer.addPass(new UnrealBloomPass(new THREE.Vector2(W, H), NIGHT ? 0.35 : 0.12, 0.35, 0.95));
 composer.addPass(new OutputPass());
 
 const [gltf, track] = await Promise.all([
