@@ -35,7 +35,7 @@ scene.background = new THREE.Color(L.sky);
 scene.fog = new THREE.Fog(L.fog, NIGHT ? 30 : 70, NIGHT ? 140 : 320);
 scene.add(new THREE.HemisphereLight(L.hemiSky, L.hemiGround, L.hemi));
 const moon = new THREE.DirectionalLight(L.key, L.keyI);   // the moon at night, the sun by day
-moon.position.set(NIGHT ? -20 : 18, 40, 25);
+moon.position.set(NIGHT ? -20 : 14, 40, NIGHT ? 25 : -22);   // by day the sun sits behind the camera so faces are lit
 moon.castShadow = true;
 moon.shadow.mapSize.set(2048, 2048);
 Object.assign(moon.shadow.camera, { left: -30, right: 30, top: 30, bottom: -30, near: 1, far: 120 });
@@ -71,6 +71,9 @@ root.traverse(o => {
     const m = o.material;
     if (m && /^rbx_/.test(m.name)) m.emissiveIntensity = 0.35;
     else if (m && m.emissive && m.color.getHex() === 0 && m.emissive.getHex() !== 0) m.emissiveIntensity *= 1.5;
+    // Blender's sky-fill haze rides on the emission of every set material; outside the night looks it bleaches
+    // the whole picture white, so keep just a hint of it there (lamps and glows have a black base colour and stay).
+    else if (!NIGHT && m && m.emissive && m.emissive.getHex() !== 0 && m.color.getHex() !== 0) m.emissiveIntensity = INSIDE ? 0.12 : 0.06;
   }
 });
 scene.add(root);

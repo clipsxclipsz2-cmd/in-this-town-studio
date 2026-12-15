@@ -82,6 +82,56 @@ for o in objs:
     o.hide_viewport = False
     o.hide_set(False)
 scene.frame_set(scene.frame_start)
+
+
+# glTF only carries a plain colour or a direct image: procedural set materials (brick, noise, tinted tiles) would
+# export as white. Bake each one down to its average colour so castles, villages and lawns keep their look.
+def _avg_image(img):
+    try:
+        import numpy as np
+        px = np.array(img.pixels[:], dtype=np.float32).reshape(-1, 4)[::97]
+        return tuple(px[:, :3].mean(axis=0))
+    except Exception:
+        return None
+
+
+def _flat_colour(node, seen):
+    cols = []
+    if node in seen:
+        return cols
+    seen.add(node)
+    if node.type == "TEX_IMAGE" and node.image:
+        c = _avg_image(node.image)
+        if c:
+            cols.append(c)
+    if node.type == "VALTORGB":
+        cols += [tuple(e.color[:3]) for e in node.color_ramp.elements]
+    for inp in node.inputs:
+        if inp.is_linked:
+            for l in inp.links:
+                cols += _flat_colour(l.from_node, seen)
+        elif inp.type == "RGBA":
+            cols.append(tuple(inp.default_value[:3]))
+    return cols
+
+
+for m in bpy.data.materials:
+    if not m.use_nodes:
+        continue
+    for n in m.node_tree.nodes:
+        if n.type != "BSDF_PRINCIPLED":
+            continue
+        bc = n.inputs["Base Color"]
+        if not bc.is_linked or bc.links[0].from_node.type == "TEX_IMAGE":
+            continue
+        cols = _flat_colour(bc.links[0].from_node, set())
+        cols = [c for c in cols if 0.02 < sum(c) / 3 < 0.98] or cols
+        if not cols:
+            continue
+        avg = [sum(c[k] for c in cols) / len(cols) for k in range(3)]
+        for l in list(bc.links):
+            m.node_tree.links.remove(l)
+        bc.default_value = (avg[0], avg[1], avg[2], 1.0)
 bpy.ops.export_scene.gltf(filepath=os.path.join(outdir, "scene.glb"), export_format="GLB",
                           export_animations=True, export_force_sampling=True, export_frame_range=True,
                           export_animation_mode="SCENE", export_cameras=False, export_lights=False,
